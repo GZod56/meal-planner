@@ -15133,5 +15133,82 @@
   "batchable": false,
   "isMain": true,
   "section": "main"
+ },
+ {
+  "name": "Chicken with Black Bean Garlic Sauce & Peanuts",
+  "rating": 0,
+  "tags": [
+   "Chinese",
+   "Weeknights",
+   "Peanuts",
+   "Untested"
+  ],
+  "time": {
+   "prep": "20 mins",
+   "cook": "15 mins",
+   "total": "35 mins"
+  },
+  "time_estimated": true,
+  "serves": {
+   "text": "Serves: 3",
+   "n": 3
+  },
+  "source": {
+   "url": "https://omnivorescookbook.com/chicken-with-black-bean-sauce/#recipe",
+   "name": "Omnivore's Cookbook — adapted"
+  },
+  "image": "",
+  "ingredients": [
+   "FOR THE CHICKEN:",
+   "20 oz (567 g) boneless skinless chicken breast, cut into ¾-inch cubes",
+   "2 tbsp Shaoxing wine",
+   "1 tbsp light soy sauce",
+   "4 tsp cornflour / cornstarch",
+   "FOR THE SAUCE:",
+   "3 tbsp Lee Kum Kee Black Bean Garlic Sauce",
+   "1½ tbsp Shaoxing wine",
+   "1 tbsp oyster sauce",
+   "½ tsp dark soy sauce",
+   "2 tbsp water",
+   "1½ tsp sugar",
+   "¼ tsp ground black pepper",
+   "¾ tsp cornflour / cornstarch",
+   "FOR THE STIR-FRY:",
+   "2 tbsp neutral oil, divided",
+   "½ large white onion, diced",
+   "1 large bell pepper, diced",
+   "1½ tsp minced fresh ginger",
+   "3 garlic cloves, sliced",
+   "TO FINISH:",
+   "⅓ cup roasted peanuts, roughly chopped",
+   "2 spring onions, sliced"
+  ],
+  "directions": [
+   "Toss the chicken with the Shaoxing wine, light soy sauce and 4 teaspoons cornflour until evenly coated. Leave to marinate for 20 minutes.",
+   "Whisk together the black bean garlic sauce, Shaoxing wine, oyster sauce, dark soy, water, sugar, black pepper and ¾ teaspoon cornflour until smooth.",
+   "Heat 1 tablespoon oil in a wok or large frying pan over high heat. Sear the chicken in batches without crowding, turning once, until lightly golden and just beginning to cook through. Transfer to a plate; it will finish in the sauce.",
+   "Add the remaining oil. Stir-fry the onion, ginger and garlic for 30–45 seconds, then add the bell pepper and cook for about 1 minute while keeping it crisp.",
+   "Stir the sauce again, pour it into the wok and bring to a simmer. Return the chicken and toss for 1–2 minutes, until the sauce thickens and the chicken reaches 165°F / 74°C in the thickest pieces.",
+   "Turn off the heat. Fold through half the peanuts and half the spring onions; scatter the rest over the top so the peanuts stay crunchy.",
+   "Serve immediately with steamed jasmine rice."
+  ],
+  "notes": [
+   "Adapted from Omnivore's Cookbook's Chicken with Black Bean Sauce, using Lee Kum Kee Black Bean Garlic Sauce in place of the original fermented black beans/garlic seasoning. Quantities are tailored to 20 oz chicken breast.",
+   "The bottled sauce is already seasoned and salty, so no extra salt is included. Taste before serving; loosen with a splash of water if the sauce is too salty or thick.",
+   "Peanuts are an added variation, folded in at the end and scattered on top for crunch."
+  ],
+  "macros": null,
+  "minutes": 35,
+  "id": "chicken-black-bean-garlic-peanut-stir-fry",
+  "protein": "Chicken",
+  "archetype": "protein",
+  "under30": false,
+  "batch": false,
+  "favourite": false,
+  "avoid": false,
+  "cuisine": "chinese",
+  "batchable": false,
+  "isMain": true,
+  "section": "main"
  }
 ]
