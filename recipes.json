@@ -15133,5 +15133,78 @@
   "batchable": false,
   "isMain": true,
   "section": "main"
+ },
+ {
+  "name": "Fallow's Chicken Fricassee",
+  "rating": 0,
+  "tags": [
+   "Chicken",
+   "French",
+   "Untested"
+  ],
+  "time": {
+   "prep": "20 minutes (estimated)",
+   "cook": "60 minutes (estimated)",
+   "total": "80 minutes (estimated)"
+  },
+  "time_estimated": true,
+  "serves": {
+   "text": "4 servings (estimated)",
+   "n": 4
+  },
+  "source": {
+   "url": "https://fallowchefs.substack.com/p/chicken-fricassee",
+   "name": "Fallow"
+  },
+  "image": "https://i.ytimg.com/vi/x4ecsmjZo-w/hqdefault.jpg",
+  "ingredients": [
+   "1 whole chicken, skin on",
+   "4 banana shallots",
+   "200 g button mushrooms",
+   "800 ml chicken stock",
+   "20 g dried porcini",
+   "2 cloves garlic",
+   "1 fresh bay leaf",
+   "3 sprigs thyme",
+   "2 tbsp olive oil, plus a splash for the bones",
+   "25 g unsalted butter (shallots)",
+   "120 ml white wine",
+   "150 ml double cream",
+   "100 g unsalted butter (browning)",
+   "2 egg yolks",
+   "10 g Dijon mustard",
+   "1/2 lemon, juiced",
+   "Salt",
+   "Black pepper",
+   "1 handful fresh parsley, chopped"
+  ],
+  "directions": [
+   "Joint each bird into eight bone-in pieces. Chop the carcass and save the wing tips. Slice the shallots and wedge the mushroom caps, keeping the clean peelings and stems.",
+   "Brown the bones and tips in a splash of oil. Fry the peelings and stems with them for 2 minutes. Add stock, porcini, garlic, bay and thyme. Simmer 10–15 minutes and strain.",
+   "Pat the chicken dry and salt it. Heat 2 tbsp oil in a wide pan over medium-high heat. Press the skin against the pan with a heavy skillet for 5 minutes. Flip for 1 minute and set aside.",
+   "Soften the shallots in 25 g butter, scraping up the browned bits. Turn up the heat and brown the caps. Add wine and boil until a third remains.",
+   "Set the pieces skin up in one layer. Ladle in just enough strained liquid to reach the underside of the skin. Cover with a parchment circle. Simmer gently for about 20 minutes, transferring each piece to a broiler tray when it reaches 74°C / 165°F away from bone.",
+   "Meanwhile, simmer the cream separately until two-thirds remains. Whisk it into the braising liquid once the chicken is out. Reduce until the sauce coats a spoon.",
+   "Brown 100 g butter until nutty. Brush over the skin and broil briefly until crisp, watching closely.",
+   "Whisk yolks with Dijon and lemon juice. Slowly whisk in a few spoonfuls of sauce. Off heat, stir back into the pan. Stir over low heat to 71°C / 160°F without boiling.",
+   "Adjust salt, pepper and acidity. Nestle the pieces in the sauce with the skin exposed and scatter parsley over the top."
+  ],
+  "notes": [
+   "Fallow’s written Chicken Fricassée uses parsley. For the video version, finish with tarragon instead.",
+   "Allow about 80 minutes for four servings. The thermometer targets follow US home-cooking guidance."
+  ],
+  "macros": null,
+  "minutes": 80,
+  "id": "fallow-chicken-fricassee",
+  "protein": "Chicken",
+  "archetype": "protein",
+  "under30": false,
+  "batch": false,
+  "favourite": false,
+  "avoid": false,
+  "cuisine": "french",
+  "batchable": false,
+  "isMain": true,
+  "section": "main"
  }
 ]
