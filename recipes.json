@@ -15206,5 +15206,61 @@
   "batchable": false,
   "isMain": true,
   "section": "main"
+ },
+ {
+  "name": "Air Fryer Duck Fat Roast Potatoes",
+  "rating": 0,
+  "tags": [
+   "Sides",
+   "Untested"
+  ],
+  "time": {
+   "prep": "10 minutes",
+   "cook": "35 minutes",
+   "total": "45 min"
+  },
+  "serves": {
+   "text": "Serves 4 as a side",
+   "n": 4
+  },
+  "source": {
+   "url": null,
+   "name": "House recipe"
+  },
+  "image": null,
+  "ingredients": [
+   "750 g Yukon Gold potatoes",
+   "2 tbsp duck fat, melted",
+   "1 tbsp butter",
+   "2 tbsp finely chopped parsley",
+   "½ tsp baking soda",
+   "Salt, to taste",
+   "Freshly ground black pepper, to taste"
+  ],
+  "directions": [
+   "Cut the unpeeled potatoes into 1½–2-inch chunks. Boil in generously salted water with ½ tsp baking soda for 10–12 minutes, until fork-tender.",
+   "Drain, leave to steam-dry for 3 minutes, then shake the pan to roughen the edges.",
+   "Toss the potatoes with 2 tbsp melted duck fat, salt and black pepper.",
+   "Preheat the air fryer to 400°F (200°C). Arrange the potatoes in a single layer, working in batches if necessary. Air fry for 20–25 minutes, shaking or turning every 7–8 minutes, until deeply golden and crisp.",
+   "Toss with 1 tbsp melted butter and 2 tbsp chopped parsley just before serving."
+  ],
+  "notes": [
+   "Duck fat is not vegetarian.",
+   "Don't overcrowd the air fryer basket. The roughened, dry edges are the key to crispness.",
+   "Pairs particularly well with Fallow's 40 Clove Garlic Chicken."
+  ],
+  "macros": null,
+  "minutes": 45,
+  "id": "air-fryer-duck-fat-roast-potatoes",
+  "protein": "Veg",
+  "archetype": "side",
+  "under30": false,
+  "batch": false,
+  "favourite": false,
+  "avoid": false,
+  "cuisine": "other",
+  "batchable": false,
+  "isMain": false,
+  "section": "side"
  }
 ]
