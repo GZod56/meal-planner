@@ -14365,58 +14365,61 @@
    "Untested"
   ],
   "time": {
-   "prep": "35 mins",
-   "cook": "5 mins",
-   "total": "40 min"
+   "prep": "15 mins",
+   "cook": "10 mins",
+   "total": "25 min"
   },
   "serves": {
-   "text": "4 servings",
-   "n": 4
+   "text": "2–3 servings",
+   "n": 2
   },
   "source": {
-   "url": "https://thewoksoflife.com/chicken-black-beans/",
-   "name": "thewoksoflife.com"
+   "url": "https://omnivorescookbook.com/chicken-with-black-bean-sauce/",
+   "name": "Omnivore’s Cookbook"
   },
-  "image": "https://1.bp.blogspot.com/-XuAAEKLhnbg/Vt-8AkmPcmI/AAAAAAAAJW0/o8E7yiteP_A/s1600/IMG_3252.jpg",
+  "image": "https://omnivorescookbook.com/wp-content/uploads/2026/12/230710_Chicken-with-Black-Bean-Sauce_2.jpg",
   "ingredients": [
-   "2 chicken breasts (about 12 oz/340 g), thinly sliced",
-   "3 tablespoons water",
-   "3 teaspoons cornstarch",
-   "1 teaspoon oil",
-   "2 teaspoons light soy sauce",
-   "3 tablespoons oil, divided",
-   "3 slices ginger, julienned",
-   "3 cloves garlic, smashed and chopped",
-   "3 scallions, chopped; whites and greens separated",
-   "3 tablespoons fermented black beans, rinsed and drained",
-   "1 green bell pepper, bite-size pieces",
-   "1 red bell pepper, bite-size pieces",
-   "1/2 teaspoon sugar",
-   "1 tablespoon Shaoxing wine",
-   "1/4 teaspoon salt, or to taste",
-   "2 tablespoons water"
+   "10 oz boneless chicken breast, cut into 1.5 cm cubes",
+   "1 tbsp Shaoxing wine, for the marinade",
+   "2 tsp cornstarch, for the marinade",
+   "¼ tsp salt",
+   "2 tbsp black bean sauce",
+   "1 tbsp Shaoxing wine, for the sauce",
+   "1 tbsp oyster sauce",
+   "½ tsp dark soy sauce (optional)",
+   "1 tbsp water",
+   "1 tsp sugar",
+   "⅛ tsp ground black pepper",
+   "½ tsp cornstarch, for the sauce",
+   "2 tbsp peanut oil, divided",
+   "¼ white onion, diced",
+   "1 tsp fresh ginger, minced",
+   "2 cloves garlic, thinly sliced",
+   "1 bell pepper, diced"
   ],
   "directions": [
-   "Mix the chicken with its water, cornstarch, oil and light soy until absorbed; marinate 30 minutes.",
-   "Heat a wok until smoking. Add 2 tablespoons oil, spread the chicken in one layer and sear briefly on each side until just opaque. Remove.",
-   "Lower to medium and add the remaining oil. Fry ginger briefly, then add garlic, scallion whites and fermented black beans; stir until aromatic.",
-   "Raise the heat. Stir-fry the peppers for about a minute, then return the chicken with sugar, Shaoxing wine, salt and 2 tablespoons water. Add scallion greens and toss quickly until everything is coated and hot."
+   "Coat the chicken with 1 tbsp Shaoxing wine, 2 tsp cornstarch and the salt. Let it marinate while you prep the vegetables.",
+   "Whisk the black bean sauce, 1 tbsp Shaoxing wine, oyster sauce, optional dark soy sauce, water, sugar, ground black pepper and ½ tsp cornstarch in a bowl.",
+   "Heat 1 tbsp peanut oil in a wide skillet over medium-high heat. Spread the chicken out and leave it alone for 30 seconds. Separate the pieces, then turn when lightly browned. Once opaque on the outside, set aside to finish in the sauce.",
+   "Turn the heat down to medium. Add the remaining oil and stir-fry the onion, ginger and garlic for 30 seconds. Toss in the bell pepper and stir briefly.",
+   "Stir the sauce again and pour it into the pan. Return the chicken and toss until cooked through and glossy, about 1 minute. Taste for salt and serve straight away."
   ],
   "notes": [
-   "Use whole fermented black beans if possible. If substituting jarred black bean sauce, reduce or omit the salt."
+   "Boneless thigh works well too. Swap dry sherry for Shaoxing wine or use vegetable oil for frying.",
+   "A large shallot can replace the onion. Regular soy sauce also works in place of dark soy."
   ],
   "macros": {
-   "p": 28,
-   "f": 16,
-   "c": 9,
-   "kcal": 293,
+   "p": 21.4,
+   "f": 11.9,
+   "c": 15.1,
+   "kcal": 256,
    "per": "serving"
   },
-  "minutes": 40,
+  "minutes": 25,
   "id": "chicken-with-black-bean-sauce",
   "protein": "Chicken",
   "archetype": "protein",
-  "under30": false,
+  "under30": true,
   "batch": false,
   "favourite": false,
   "avoid": false,
