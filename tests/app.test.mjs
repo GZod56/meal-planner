@@ -33,6 +33,71 @@ test('recipe serving scaler keeps equivalent measures and package sizes consiste
  assert.equal(qctx.scaleIng('Soy Sauce 3 Tbsp',2),'Soy Sauce <span class="qty">6</span> Tbsp');
  assert.equal(qctx.scaleIng('250 – 300 g/8 – 10 oz pork mince',2),'<span class="qty">500–600</span> g/<span class="qty">16–20</span> oz pork mince');
 });
+test('servings change counts and batch totals, not individual sizes',()=>{
+ const html=source('index.html');
+ const ctx=vm.createContext({esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')});
+ vm.runInContext(html.slice(html.indexOf('const FR='),html.indexOf('function slotByKey')),ctx);
+ const plain=s=>s.replace(/<\/?span[^>]*>/g,'');
+ const ing=(line,f=2)=>plain(ctx.scaleIng(line,f));
+ const step=(line,f=2)=>plain(ctx.scaleStep(line,f));
+ const recipes=JSON.parse(source('recipes.json'));
+ const bread=recipes.find(r=>r.id==='the-best-easiest-no-knead-bread');
+ assert.equal(bread.name,'Bread');
+ const beer=bread.ingredients.find(l=>l.includes('beer'));
+ assert.equal(ing(beer),'2 (12 ounce) cans or bottles room temperature beer (or 3 cups warm water)');
+ assert.equal(ing(beer,3),'3 (12 ounce) cans or bottles room temperature beer (or 4½ cups warm water)');
+ assert.equal(ing(beer,.5),'½ (12 ounce) can or bottle room temperature beer (or ¾ cups warm water)');
+ assert.equal(ing('2 cans (15 oz) beans',.5),'1 can (15 oz) beans');
+ assert.equal(ing('1 bottle (750 ml) wine'),'2 bottles (750 ml) wine');
+ assert.equal(ing('1 can (12 oz. / 340 g) Spam'),'2 cans (12 oz. / 340 g) Spam');
+ assert.equal(ing('2 × 400g tins beans'),'4 × 400g tins beans');
+ assert.equal(ing('½ packet of 230g / 0.5lb curry'),'1 packet of 230g / 0.5lb curry');
+ assert.equal(ing('2 (6- to 8-ounce) blocks feta'),'4 (6- to 8-ounce) blocks feta');
+ assert.equal(ing('1 (28-ounce; 795g) can tomatoes, plus 1/2 cup (120ml) juices'),'2 (28-ounce; 795g) cans tomatoes, plus 1 cup (240ml) juices');
+ assert.equal(ing('4 (6 oz) fish fillets'),'8 (6 oz) fish fillets');
+ assert.equal(ing('5 chicken thighs (about 200g / 7 oz each)'),'10 chicken thighs (about 200g / 7 oz each)');
+ assert.equal(ing('4 fillets (4–6 oz or 113–170 g per fillet)'),'8 fillets (4–6 oz or 113–170 g per fillet)');
+ assert.equal(ing('4 chops (about 2 pounds; 900g total)'),'8 chops (about 4 pounds; 1800g total)');
+ assert.equal(ing('US CUP = 240ML'),'US CUP = 240ML');
+ assert.equal(ing('1 tsp each salt and pepper'),'2 tsp each salt and pepper');
+ assert.equal(step('Add one 14.5-oz. can tomatoes and 1 to 2 cups water.'),'Add 2 14.5-oz. cans tomatoes and 2–4 cups water.');
+ assert.equal(step('Shape 6 oz each. Add 1 tbsp at a time. Bake at 350°F for 20 minutes.'),'Shape 6 oz each. Add 1 tbsp at a time. Bake at 350°F for 20 minutes.');
+ assert.equal(step('Use 1 cup sauce per pizza.'),'Use 1 cup sauce per pizza.');
+ assert.equal(ing('1 (12 ounce) can <beer> & water'),'2 (12 ounce) cans &lt;beer&gt; &amp; water');
+ assert.equal(step('One can make this ahead.'),'One can make this ahead.');
+});
+test('bundled recipes retain package and per-piece labels across serving changes',()=>{
+ const html=source('index.html'),ctx=vm.createContext({esc:String});
+ vm.runInContext(html.slice(html.indexOf('const FR='),html.indexOf('function slotByKey')),ctx);
+ const recipes=JSON.parse(source('recipes.json'));
+ const labels=/\([^()]*\d[^()]*\)(?=\s+(?:cans?|blocks?|bottles?|packages?|tubes?|packets?|(?:fish )?fillets?)\b)|\([^()]*\d[^()]*(?:each|per fillet)[^()]*\)|(?:cans?|blocks?|bottles?)\s+(\(\d[^()]*\))|[x×]\s*\d+g(?= (?:jars?|tins?))/gi;
+ let checked=0;
+ for(const r of recipes){
+   for(const line of r.ingredients){
+     assert.equal(ctx.scaleIng(line,1),line);
+     const fixed=Array.from(line.matchAll(labels),m=>m[1]||m[0]);
+     checked+=fixed.length;
+     for(const f of [.5,2,3]){
+       const result=ctx.scaleIng(line,f);
+       assert.doesNotMatch(result,/NaN|Infinity|undefined/);
+       for(const size of fixed)assert.ok(result.includes(size),r.name+' — '+result);
+     }
+   }
+   for(const line of r.directions){
+     assert.equal(ctx.scaleStep(line,1).replace(/<\/?span[^>]*>/g,''),line);
+     assert.doesNotMatch(ctx.scaleStep(line,2),/NaN|Infinity|undefined/);
+   }
+ }
+ assert.ok(checked>=35);
+});
+test('shopping distinguishes sizes in either package order and keeps alternatives visible',()=>{
+ const a=shopping.parse('2 cans (14 oz) tomatoes',2);
+ assert.equal(a.qty,4);
+ assert.equal(a.unit,shopping.parse('1 (14 oz) can tomatoes').unit);
+ assert.notEqual(a.unit,shopping.parse('1 can (28 oz) tomatoes').unit);
+ assert.equal(shopping.parse('1 (12 ounce) can or bottle beer',2).ambiguous,true);
+ assert.equal(shopping.parse('2 fillets (6 oz each)',2).ambiguous,true);
+});
 test('shopping combines compatible volume and count units, respects batch scale',()=>{
  const recipes=[{id:'a',name:'A',ingredients:['1 tablespoon olive oil','1 onion','1/2 cup rice']},{id:'b',name:'B',ingredients:['3 teaspoons olive oil','2 onions, chopped','120 ml rice']}];
  const result=shopping.build({batch:{recipeId:'a'},dinners:[{recipeId:'b'}]},recipes,{batchScale:3});
