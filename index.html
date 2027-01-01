@@ -6,7 +6,8 @@
 <title>Meal Planner</title>
 <meta name="theme-color" content="#F6F1E6">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meal Planner">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -211,6 +212,9 @@ input,textarea{font:inherit; border-radius:0}
 .sheet-inner p[role="alert"]{color:var(--ox);font-size:14px}
 /* ---- library discovery ---- */
 .lib-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.lib-head .mast{padding-left:56px}
+.lib-logo{position:absolute;left:0;top:6px;width:43px;height:43px;border-radius:12px}
+@media(max-width:385px){.lib-head{gap:6px}.lib-head .mast{padding-left:46px}.lib-logo{width:36px;height:36px;border-radius:10px;top:9px}.lib-head .sub{letter-spacing:.13em}}
 .lib-head .dots{position:static;margin-top:-4px;flex:none}
 .lib-search{margin-top:19px;background:var(--raise);border:1px solid var(--hair);border-radius:3px;padding:12px 13px;font-size:16px}
 .lib-search:focus{outline:1.5px solid var(--ox);outline-offset:2px}
@@ -498,9 +502,9 @@ function viewLibrary(){
   const q=filt.q.trim();
   const browsing=filt.browse||!!q;
   const list=RECIPES.filter(r=>matchesLibrary(r,filt)).sort((a,b)=>a.name.localeCompare(b.name));
-  let h=`<div class="lib-head"><div class="mast"><div class="wk">Library</div><div class="sub">${RECIPES.length} recipes · your kitchen</div></div>
+  let h=`<div class="lib-head"><div class="mast"><img class="lib-logo" src="./icons/icon-192.png?v=2" width="43" height="43" alt=""><div class="wk">Library</div><div class="sub">${RECIPES.length} recipes · your kitchen</div></div>
     <button class="dots" data-sheet="menu" aria-label="Menu">···</button></div>
-    <input class="search lib-search" id="q" type="search" aria-label="Search recipes, ingredients or sources" placeholder="Search recipes, ingredients or sources…" value="${esc(filt.q)}" autocomplete="off">`;
+    <input class="search lib-search" id="q" type="search" aria-label="Search recipes, ingredients or sources" placeholder="Search recipes or ingredients…" value="${esc(filt.q)}" autocomplete="off">`;
   if(!browsing){
     const quick=RECIPES.filter(r=>secOf(r)==='main'&&r.under30).length;
     const batch=RECIPES.filter(r=>secOf(r)==='main'&&r.batch).length;

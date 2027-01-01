@@ -1,5 +1,6 @@
-const V='mp-v25';
-const SHELL=['./','./index.html','./engine.js','./shopping.js','./sync.js','./recipes-ui.js','./manifest.webmanifest'];
+const V='mp-v26';
+const SHELL=['./','./index.html','./engine.js','./shopping.js','./sync.js','./recipes-ui.js','./manifest.webmanifest',
+  './icons/icon-32.png','./icons/icon-180.png?v=2','./icons/icon-192.png?v=2','./icons/icon-512.png?v=2'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{
   const c=await caches.open(V);
   // cache individually — one bad file must not abort the whole install
