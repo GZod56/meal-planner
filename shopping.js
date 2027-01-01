@@ -18,8 +18,17 @@ window.Shopping=(()=>{
   const m=s.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s*/);
   let qty=m?amount(m[1])*multiplier:null,unit='',size='';
   if(m)s=s.slice(m[0].length);
-  const packageSize=s.match(/^\(([^)]+)\)\s*(cans?|jars?|packages?)\s+/i);
-  if(packageSize){size=' ('+packageSize[1].toLowerCase()+')';unit=packageSize[2].replace(/s$/,'')+size;s=s.slice(packageSize[0].length);}
+  // Keep differently sized packs separate, whichever side of the noun the size is on.
+  const packageSize=s.match(/^\(([^)]+)\)\s*(cans?|jars?|packages?|blocks?|packets?|bottles?|tins?|bags?|tubes?|cartons?)\s+/i);
+  const trailingSize=s.match(/^(cans?|jars?|packages?|blocks?|packets?|bottles?|tins?|bags?|tubes?|cartons?)\s*\(([^)]+)\)\s+/i);
+  if(packageSize||trailingSize){
+    const match=packageSize||trailingSize;
+    size=' ('+match[packageSize?1:2].toLowerCase()+')';
+    unit=match[packageSize?2:1].toLowerCase().replace(/s$/,'')+size;
+    s=s.slice(match[0].length);
+  }else if(/\b(?:each|per fillet)\b/i.test(s)&&/\d/.test(s)||/^\(\d[^)]*\)\s+.*fillets?/i.test(s)){
+    return {raw,multiplier,ambiguous:true};
+  }
   else{
     const u=s.match(/^([a-z]+)\.?\b\s*/i);
     if(u&&units[u[1].toLowerCase()]){const [base,factor]=units[u[1].toLowerCase()];unit=base;if(qty!==null)qty*=factor;s=s.slice(u[0].length);}

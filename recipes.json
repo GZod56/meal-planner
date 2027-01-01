@@ -320,7 +320,7 @@
   "section": "sauce"
  },
  {
-  "name": "Authentic Mapo Tofu (麻婆豆腐)",
+  "name": "Mapo Tofu",
   "rating": 4,
   "tags": [
    "Batch Cook",
@@ -398,7 +398,7 @@
   "section": "main"
  },
  {
-  "name": "Banana protein muffins",
+  "name": "Banana Protein Muffins",
   "rating": 5,
   "tags": [
    "Baking",
@@ -520,7 +520,7 @@
   "section": "baking"
  },
  {
-  "name": "Barter-Worthy Spam Musubi",
+  "name": "Spam Musubi",
   "rating": 0,
   "tags": [
    "Asian",
@@ -642,7 +642,7 @@
   "section": "baking"
  },
  {
-  "name": "Bed Method — Master Template (Protein Over Grain, Bean or Veg)",
+  "name": "Bed Method",
   "rating": 5,
   "tags": [
    "Batch Cook",
@@ -1127,7 +1127,7 @@
   "section": "main"
  },
  {
-  "name": "Bun Cha (Vietnamese Meatballs!)",
+  "name": "Bún Chả",
   "rating": 4,
   "tags": [
    "Asian",
@@ -1209,7 +1209,7 @@
   "section": "main"
  },
  {
-  "name": "Butter Chicken Recipe (Indian Chicken Makhani)",
+  "name": "Butter Chicken",
   "rating": 5,
   "tags": [
    "Batch Cook",
@@ -1358,15 +1358,15 @@
   },
   "image": "https://ichef.bbci.co.uk/food/ic/food_16x9_1600/recipes/roasted_butternut_squash_10281_16x9.jpg",
   "ingredients": [
-   "1.5kg/3lb 5oz peeled and deseeded butternut squash, cut into 3cm/1¼in cubes (see tip) : 1.5kg/3lb 5oz peeled and deseeded butternut squash, cut into 3cm/1¼in cubes (see tip)",
-   "1 large onion, roughly chopped : 1 large onion, roughly chopped",
-   "2 medium carrots, peeled and chopped : 2 medium carrots, peeled and chopped",
-   "1 red pepper, deseeded and cut into cubes : 1 red pepper, deseeded and cut into cubes",
-   "4 tbsp olive oil : 4 tbsp olive oil",
-   "1 tbsp clear honey (optional) : 1 tbsp clear honey (optional)",
-   "5cm/2in piece fresh root ginger, peeled and chopped : 5cm/2in piece fresh root ginger, peeled and chopped",
-   "1.5 litres/2½ pints vegetable stock : 1.5 litres/2½ pints vegetable stock",
-   "salt and freshly ground black pepper : salt and freshly ground black pepper"
+   "1.5kg/3lb 5oz peeled and deseeded butternut squash, cut into 3cm/1¼in cubes (see tip)",
+   "1 large onion, roughly chopped",
+   "2 medium carrots, peeled and chopped",
+   "1 red pepper, deseeded and cut into cubes",
+   "4 tbsp olive oil",
+   "1 tbsp clear honey (optional)",
+   "5cm/2in piece fresh root ginger, peeled and chopped",
+   "1.5 litres/2½ pints vegetable stock",
+   "salt and freshly ground black pepper"
   ],
   "directions": [
    "Serve",
@@ -1392,7 +1392,7 @@
   "section": "main"
  },
  {
-  "name": "Bánh Xèo – Crispy Vietnamese Pancakes",
+  "name": "Bánh Xèo",
   "rating": 5,
   "tags": [
    "Asian",
@@ -1424,7 +1424,7 @@
    "1 tsp turmeric powder",
    "6 spring onions, finely chopped",
    "DIPPING SAUCE",
-   "40ml of lime juice, (about 1 and a half medium limes)",
+   "40ml of lime juice, (about 1 1/2 medium limes)",
    "100g of rock sugar, crushed",
    "40ml of fish sauce",
    "80ml of water",
@@ -1555,13 +1555,13 @@
   },
   "image": "https://ichef.bbci.co.uk/food/ic/food_16x9_1600/recipes/carrotandcorianderso_1919_16x9.jpg",
   "ingredients": [
-   "1 tbsp vegetable oil : 1 tbsp vegetable oil",
-   "1 onion, sliced : 1 onion, sliced",
-   "450g/1lb carrots, peeled and sliced : 450g/1lb carrots, peeled and sliced",
-   "1 tsp ground coriander : 1 tsp ground coriander",
-   "1.2 litres/2 pints vegetable stock : 1.2 litres/2 pints vegetable stock",
-   "large bunch fresh coriander, roughly chopped : large bunch fresh coriander, roughly chopped",
-   "salt and freshly ground black pepper : salt and freshly ground black pepper"
+   "1 tbsp vegetable oil",
+   "1 onion, sliced",
+   "450g/1lb carrots, peeled and sliced",
+   "1 tsp ground coriander",
+   "1.2 litres/2 pints vegetable stock",
+   "large bunch fresh coriander, roughly chopped",
+   "salt and freshly ground black pepper"
   ],
   "directions": [
    "Serve",
@@ -1710,7 +1710,7 @@
   "section": "main"
  },
  {
-  "name": "Chana Masala Recipe (Chickpea Masala)",
+  "name": "Chana Masala",
   "rating": 0,
   "tags": [
    "Healthy",
@@ -1787,7 +1787,7 @@
   "section": "main"
  },
  {
-  "name": "Charlie Bird’s Farro Salad",
+  "name": "Farro Salad",
   "rating": 5,
   "tags": [
    "Jessica",
@@ -1849,7 +1849,7 @@
   "section": "main"
  },
  {
-  "name": "Cheesy Potato Gratin Recipe",
+  "name": "Cheesy Potato Gratin",
   "rating": 5,
   "tags": [
    "Dinner Party",
@@ -1908,7 +1908,7 @@
   "section": "main"
  },
  {
-  "name": "Chicken and Broccoli (Chinese Takeout Style)",
+  "name": "Chicken and Broccoli",
   "rating": 5,
   "tags": [
    "Asian",
@@ -2115,7 +2115,7 @@
   "section": "main"
  },
  {
-  "name": "Chicken Cacciatore with Mushrooms, Tomato, and Onion",
+  "name": "Chicken Cacciatore with Mushrooms",
   "rating": 0,
   "tags": [
    "Batch Cook",
@@ -2372,7 +2372,7 @@
  },
  {
   "id": "chicken-fricassee-french-stew",
-  "name": "Chicken Fricassée (French creamy chicken stew)",
+  "name": "Chicken Fricassée with Mushrooms",
   "rating": 0,
   "tags": [
    "Chicken",
@@ -2626,7 +2626,7 @@
    "1 tablespoon coriander powder",
    "1 to 1½ teaspoon cumin powder",
    "1 to 2 teaspoons sugar (adjust to taste)",
-   "1.1 lbs. (500 grams) tomatoes (pureed/chopped or 10 oz. (1¼ cup) tomato puree/ passata or 14 oz can peeled tomatoes, read notes)",
+   "1.1 lbs. (500 grams) tomatoes (pureed/chopped or 10 oz. (1¼ cup) tomato puree/ passata or 1 (14 oz) can peeled tomatoes, read notes)",
    "1 cup hot water (double if using cashews)",
    "1 tablespoon kasuri methi (dried fenugreek leaves)",
    "½ cup heavy cream/whipping cream (or 1x – ⅓ cup whole raw cashews, 30, refer notes)",
@@ -3090,7 +3090,7 @@
   "section": "main"
  },
  {
-  "name": "Chocolate Lava Cake for Two",
+  "name": "Chocolate Lava Cake",
   "rating": 0,
   "tags": [
    "Baking",
@@ -3201,7 +3201,7 @@
   "section": "main"
  },
  {
-  "name": "Classic Tiramisù",
+  "name": "Tiramisù",
   "rating": 0,
   "tags": [
    "Baking",
@@ -3717,7 +3717,7 @@
   "section": "main"
  },
  {
-  "name": "Creamy Chicken in White Wine Sauce (with Bacon!)",
+  "name": "Creamy Chicken in White Wine with Bacon",
   "rating": 5,
   "tags": [
    "Favourites",
@@ -3877,7 +3877,7 @@
   "section": "main"
  },
  {
-  "name": "Creole-Style Red Jambalaya with Chicken, Sausage, and Shrimp",
+  "name": "Chicken, Sausage and Shrimp Jambalaya",
   "rating": 5,
   "tags": [
    "Batch Cook",
@@ -4526,7 +4526,7 @@
   "section": "main"
  },
  {
-  "name": "Easy One-Pot Chicken Tinga (Spicy Mexican Shredded Chicken)",
+  "name": "Chicken Tinga",
   "rating": 4,
   "tags": [
    "Batch Cook"
@@ -4830,7 +4830,7 @@
   "section": "baking"
  },
  {
-  "name": "Foolproof Pan Pizza",
+  "name": "Pan Pizza",
   "rating": 5,
   "tags": [
    "Dinner Party",
@@ -5366,7 +5366,7 @@
   "section": "sauce"
  },
  {
-  "name": "Gordon Ramsay's Scrambled Eggs and Smoked Salmon Croissants",
+  "name": "Scrambled Eggs and Smoked Salmon Croissants",
   "rating": 4,
   "tags": [
    "Breakfast"
@@ -5418,7 +5418,7 @@
   "section": "main"
  },
  {
-  "name": "Greek Chicken Orzo Salad.",
+  "name": "Greek Chicken Orzo Salad",
   "rating": 0,
   "tags": [
    "Healthy",
@@ -5695,7 +5695,7 @@
  },
  {
   "id": "grilled-beef-galbi",
-  "name": "Grilled Beef Galbi (Korean-Style Marinated Short Ribs)",
+  "name": "Beef Galbi",
   "section": "main",
   "isMain": true,
   "archetype": "protein",
@@ -5907,7 +5907,7 @@
   "section": "main"
  },
  {
-  "name": "Homemade Chick-Fil-A Sandwiches",
+  "name": "Fried Chicken Sandwiches",
   "rating": 4,
   "tags": [
    "Dinner Party",
@@ -5971,7 +5971,7 @@
   "section": "main"
  },
  {
-  "name": "Homestyle chicken curry",
+  "name": "Homestyle Chicken Curry",
   "rating": 0,
   "tags": [
    "Indian",
@@ -6035,7 +6035,7 @@
   "section": "main"
  },
  {
-  "name": "Huevos Pericos (Scrambled Eggs with Tomato and Scallions)",
+  "name": "Huevos Pericos",
   "rating": 4,
   "tags": [
    "Breakfast",
@@ -6162,7 +6162,7 @@
   "section": "main"
  },
  {
-  "name": "Korean-Style Fire Chicken (Buldak) with Cheese",
+  "name": "Cheese Buldak",
   "rating": 5,
   "tags": [
    "Sunday Treats"
@@ -6261,7 +6261,7 @@
    "1 lemongrass , white part grated, (Note 2)",
    "2 birds eye chillis , finely chopped (Note 3)",
    "1/2 cup (175g) laksa paste (Note 4)",
-   "400g / 14 oz can coconut milk (Note 5)",
+   "1 (400g / 14 oz) can coconut milk (Note 5)",
    "2 tsp fish sauce (sub soy)",
    "NOODLES + TOPPINGS",
    "50g / 1.5 oz vermicelli noodles , dried",
@@ -6513,7 +6513,7 @@
   "section": "main"
  },
  {
-  "name": "Light and Fluffy Buttermilk Pancakes",
+  "name": "Buttermilk Pancakes",
   "rating": 5,
   "tags": [
    "Breakfast"
@@ -6653,7 +6653,7 @@
   "section": "main"
  },
  {
-  "name": "Malloreddus Alla Campidanese Recipe (Sardinian Ridged Pasta with Saffron and Pork Ragù)",
+  "name": "Malloreddus alla Campidanese",
   "rating": 0,
   "tags": [
    "Batch Cook",
@@ -6694,7 +6694,7 @@
    "1 bay leaf",
    "7 saffron threads, or 1/4 teaspoon saffron powder",
    "1/4 cup (60ml) vernaccia di Oristano, or fino sherry",
-   "One 28-ounce (794g) can whole peeled tomatoes, such as Antonella, Alessi, or DeLallo",
+   "1 (28-ounce; 794g) can whole peeled tomatoes, such as Antonella, Alessi, or DeLallo",
    "1 teaspoon (3g) Diamond Crystal kosher salt; for table salt, use half as much by volume or the same weight",
    "4 fluid ounces (120ml) water",
    "2 ounces (1/2 cup; 60g) grated Parmigiano-Reggiano, plus more for serving"
@@ -6984,7 +6984,7 @@
   "section": "main"
  },
  {
-  "name": "Messinn-Style Seared Cod over White Beans",
+  "name": "Seared Cod over White Beans",
   "rating": 0,
   "tags": [
    "Untested",
@@ -7389,7 +7389,7 @@
   "section": "main"
  },
  {
-  "name": "Momofuku’s Bo Ssam",
+  "name": "Bo Ssam",
   "rating": 0,
   "tags": [
    "Asian",
@@ -7484,23 +7484,23 @@
   },
   "image": "https://ichef.bbci.co.uk/food/ic/food_16x9_1600/recipes/mulligatawny_soup_68949_16x9.jpg",
   "ingredients": [
-   "25g/1oz butter : 25g/1oz butter",
-   "1 tbsp sunflower oil : 1 tbsp sunflower oil",
-   "1 large onion, finely chopped : 1 large onion, finely chopped",
-   "2 garlic cloves, chopped : 2 garlic cloves, chopped",
-   "2 medium carrots, cut into 1.5cm/ ⅝in cubes : 2 medium carrots, cut into 1.5cm/ ⅝in cubes",
-   "2 celery sticks, thinly sliced : 2 celery sticks, thinly sliced",
-   "1 medium sweet potato, peeled, cut into 1.5cm/⅝in cubes : 1 medium sweet potato, peeled, cut into 1.5cm/⅝in cubes",
-   "1 eating apple, peeled, quartered, cut into 1.5cm/⅝in cubes : 1 eating apple, peeled, quartered, cut into 1.5cm/⅝in cubes",
-   "1 tbsp medium curry powder : 1 tbsp medium curry powder",
-   "1 vegetable or chicken stock cube (low-salt is best) : 1 vegetable or chicken stock cube (low-salt is best)",
+   "25g/1oz butter",
+   "1 tbsp sunflower oil",
+   "1 large onion, finely chopped",
+   "2 garlic cloves, chopped",
+   "2 medium carrots, cut into 1.5cm/ ⅝in cubes",
+   "2 celery sticks, thinly sliced",
+   "1 medium sweet potato, peeled, cut into 1.5cm/⅝in cubes",
+   "1 eating apple, peeled, quartered, cut into 1.5cm/⅝in cubes",
+   "1 tbsp medium curry powder",
+   "1 vegetable or chicken stock cube (low-salt is best)",
    "1litre/1¾ pints boiling water 1litre/1¾ pints boiling water",
-   "1 tbsp tomato purée : 1 tbsp tomato purée",
-   "1 tbsp mango chutney : 1 tbsp mango chutney",
-   "100g/3½oz basmati rice : 100g/3½oz basmati rice",
-   "100g/3½oz natural yoghurt or soured cream, to serve : 100g/3½oz natural yoghurt or soured cream, to serve",
-   "fresh coriander or flat-leaf parsley, to garnish (optional) : fresh coriander or flat-leaf parsley, to garnish (optional)",
-   "salt and freshly ground black pepper : salt and freshly ground black pepper"
+   "1 tbsp tomato purée",
+   "1 tbsp mango chutney",
+   "100g/3½oz basmati rice",
+   "100g/3½oz natural yoghurt or soured cream, to serve",
+   "fresh coriander or flat-leaf parsley, to garnish (optional)",
+   "salt and freshly ground black pepper"
   ],
   "directions": [
    "Serve",
@@ -7772,7 +7772,7 @@
   "section": "baking"
  },
  {
-  "name": "One-Bowl Lemon and Olive Oil Cake",
+  "name": "Lemon Olive Oil Cake",
   "rating": 0,
   "tags": [
    "Baking",
@@ -8325,7 +8325,7 @@
   "section": "main"
  },
  {
-  "name": "Parsi eggs",
+  "name": "Parsi Eggs",
   "rating": 5,
   "tags": [
    "Breakfast",
@@ -8463,8 +8463,8 @@
    "3 medium cloves garlic, thinly sliced",
    "Pinch red pepper flakes",
    "Kosher salt",
-   "One 4 1/2-ounce (130g) tube concentrated tomato paste or 6-ounce (170g) can tomato paste",
-   "One 14 1/2-ounce (411g) can whole peeled tomatoes",
+   "1 (4 1/2-ounce; 130g) tube concentrated tomato paste or 1 (6-ounce; 170g) can tomato paste",
+   "1 (14 1/2-ounce; 411g) can whole peeled tomatoes",
    "1 cup (240ml) heavy cream",
    "1 pound (450g) short tubular pasta, such as rigatoni or penne",
    "1/4 cup (60ml) vodka, plus more if desired",
@@ -8574,7 +8574,7 @@
   "section": "main"
  },
  {
-  "name": "Pesto Chicken Caesar Salad with Tomatoes and Burrata.",
+  "name": "Pesto Chicken Caesar Salad with Tomatoes and Burrata",
   "rating": 0,
   "tags": [
    "Healthy",
@@ -8723,7 +8723,7 @@
   "directions": [
    "In a medium bowl, cover the mushrooms with boiling water and let soak for 10 minutes. Drain, reserving 5 tablespoons of the soaking liquid. Very finely chop the mushrooms, aiming to mimic the consistency of ground meat, then set aside. Heat a medium pot of salted water to a boil.",
    "Put the oil, garlic, crushed red pepper, parsley and heaping 1/4 teaspoon salt (or 2-3 anchovies) into a cold, large sauté pan over medium-low heat. Very gently fry for 5 minutes until soft and lightly golden, turning the heat down if the garlic starts to brown.",
-   "Increase the heat to medium-high, then add the chopped mushrooms, tomato paste and plenty of freshly ground black pepper (about 50 twists, 1 to 11/2 teaspoons). Stir-fry for 3 minutes, then set the pan aside while you boil the pasta.",
+   "Increase the heat to medium-high, then add the chopped mushrooms, tomato paste and plenty of freshly ground black pepper (about 50 twists, 1 to 1 1/2 teaspoons). Stir-fry for 3 minutes, then set the pan aside while you boil the pasta.",
    "Cook the pasta in the salted boiling water according to package directions until al dente. Drain, reserving 1 3/4 cups of the pasta water.",
    "Return the sauté pan with the mushroom mixture to medium-high heat, then stir in 1 1/2 cups of the reserved pasta water plus the reserved porcini soaking liquid. Bring to a simmer. Once simmering, let it bubble away for 3 minutes.",
    "Add half the Parmesan, stirring until it has melted before adding the rest. Lower the heat to medium, then stir in the cream, followed by the drained tagliatelle. Toss over the heat until the pasta and sauce have emulsified, 1 to 2 minutes, adding a splash more pasta water if the pasta looks dry.",
@@ -9200,7 +9200,7 @@
   "section": "main"
  },
  {
-  "name": "Quick and Easy Creamy Mushroom Soup",
+  "name": "Creamy Mushroom Soup",
   "rating": 0,
   "tags": [
    "Batch Cook",
@@ -9261,7 +9261,7 @@
   "section": "main"
  },
  {
-  "name": "Quick Pasta E Fagioli",
+  "name": "Pasta e Fagioli",
   "rating": 5,
   "tags": [
    "Batch Cook",
@@ -10447,7 +10447,7 @@
   "section": "baking"
  },
  {
-  "name": "Shakshuka (North African–Style Poached Eggs in Spicy Tomato Sauce)",
+  "name": "Shakshuka",
   "rating": 5,
   "tags": [
    "Favourites",
@@ -10938,7 +10938,7 @@
   "section": "main"
  },
  {
-  "name": "Shepherd's Pie (with Beef And/Or Lamb)",
+  "name": "Shepherd's Pie",
   "rating": 5,
   "tags": [
    "Batch Cook",
@@ -11424,7 +11424,7 @@
    "Large pinch red pepper flakes",
    "1/4 cup capers, drained and chopped (about 2 ounces; 60g)",
    "1/4 cup chopped pitted black olives (about 2 ounces; 60g) (see note)",
-   "1 cup (225g) whole peeled tomatoes, preferably San Marzano, roughly broken up by hand (about half a 14-ounce can)",
+   "1 cup (225g) whole peeled tomatoes, preferably San Marzano, roughly broken up by hand (about 1/2 (14-ounce) can)",
    "Kosher salt",
    "8 ounces (225g) dried spaghetti",
    "Small handful minced fresh parsley leaves",
@@ -11620,7 +11620,7 @@
    "1 medium onion , finely chopped",
    "1 EACH red and green capsicum / bell pepper , sliced",
    "½ cup / 125 ml white or red wine (any is fine, I use dry white) (Note 2 for subs)",
-   "800 g / 28 oz can crushed tomato",
+   "1 (800 g / 28 oz) can crushed tomato",
    "¾ cup / 185 ml water , swilled in empty tomato can",
    "1 tsp red pepper flakes (chilli flakes), adjust to taste",
    "3/4 cup black olives , pitted (or 1/3 cup sliced)",
@@ -12291,7 +12291,7 @@
   "section": "main"
  },
  {
-  "name": "The Best (Easiest) No Knead Bread.",
+  "name": "Bread",
   "rating": 0,
   "tags": [
    "Baking",
@@ -12340,7 +12340,7 @@
   "section": "baking"
  },
  {
-  "name": "The Best Buttermilk-Brined Southern Fried Chicken",
+  "name": "Buttermilk Fried Chicken",
   "rating": 5,
   "tags": [],
   "time": {
@@ -12400,7 +12400,7 @@
   "section": "main"
  },
  {
-  "name": "The Best Chili Ever",
+  "name": "Chili",
   "rating": 5,
   "tags": [
    "Batch Cook",
@@ -12487,7 +12487,7 @@
   "section": "main"
  },
  {
-  "name": "The Best Homemade BBQ Sauce",
+  "name": "BBQ Sauce",
   "rating": 5,
   "tags": [
    "Freezable",
@@ -12554,7 +12554,7 @@
   "section": "sauce"
  },
  {
-  "name": "The Best Italian-American Meatballs",
+  "name": "Italian-American Meatballs",
   "rating": 5,
   "tags": [
    "Batch Cook",
@@ -12577,7 +12577,7 @@
   },
   "image": "https://www.seriouseats.com/thmb/hz3fY-XqcdjGOPUTdX72nhQtXeg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/__opt__aboutcom__coeus__resources__content_migration__serious_eats__seriouseats.com__images__2015__01__20150107-italian-american-meatballs-vicky-wasik-28-6dea27e1405a4cb493bec6871889bded.jpg",
   "ingredients": [
-   "One 1/4-ounce (7g) packet unflavored gelatin (optional, see notes)",
+   "1 (1/4-ounce; 7g) packet unflavored gelatin (optional, see notes)",
    "1/2 cup (120ml) homemade chicken stock or low-sodium broth (optional, see notes)",
    "6 ounces (170g) crustless fresh white bread, cut into 1/2-inch cubes (about 2 1/2 unpacked cups)",
    "1/3 cup (80ml) buttermilk, plus more as needed",
@@ -12906,7 +12906,7 @@
   "section": "main"
  },
  {
-  "name": "Tortilla Española (Spanish Egg and Potato Omelette)",
+  "name": "Tortilla Española",
   "rating": 5,
   "tags": [
    "Favourites",
@@ -13081,7 +13081,7 @@
   "section": "main"
  },
  {
-  "name": "Vietnamese Lemongrass Chicken Recipe & Video",
+  "name": "Vietnamese Lemongrass Chicken",
   "rating": 5,
   "tags": [
    "Asian",
@@ -13251,7 +13251,7 @@
   "section": "main"
  },
  {
-  "name": "Easy Greek-Style Lemon Potatoes",
+  "name": "Greek Lemon Potatoes",
   "rating": 0,
   "tags": [
    "Sides",
@@ -13454,7 +13454,7 @@
   "section": "sauce"
  },
  {
-  "name": "Chick-fil-A Honey Mustard",
+  "name": "Honey Mustard",
   "rating": 0,
   "tags": [
    "Untested",
@@ -13940,7 +13940,7 @@
   "favourite": false,
   "avoid": false,
   "id": "kogi-truck-slaw",
-  "name": "Kogi Truck Slaw",
+  "name": "Korean Slaw",
   "make_ahead": true
  },
  {
@@ -14996,7 +14996,7 @@
   "section": "main"
  },
  {
-  "name": "Fallow's Chicken Tenders",
+  "name": "Chicken Tenders",
   "rating": 0,
   "tags": [
    "Chicken",
@@ -15067,7 +15067,7 @@
   "section": "main"
  },
  {
-  "name": "Fallow's 40 Clove Garlic Chicken",
+  "name": "40 Clove Garlic Chicken",
   "rating": 0,
   "tags": [
    "Chicken",
@@ -15145,7 +15145,7 @@
   "section": "main"
  },
  {
-  "name": "Fallow's Chicken Fricassee",
+  "name": "Chicken Fricassée",
   "rating": 0,
   "tags": [
    "Chicken",

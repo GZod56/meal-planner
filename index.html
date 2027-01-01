@@ -340,44 +340,81 @@ function fmtQty(x){if(x<=0)return '0';const w=Math.floor(x+1e-6);let f=x-w;
   for(const[v,g]of FROUT){const d=Math.abs(f-v);if(d<bd){bd=d;best=g;}}
   if(bd>.07)return String(Math.round(x*4)/4);return (w?w:'')+best;}
 const QT='(\\d+\\s\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?\\s?[¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|[¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]|\\d+(?:\\.\\d+)?|half|quarter|one|two|three|four|six|eight)';
-const UN='(tablespoons?|tbsp|teaspoons?|tsp|cups?|milliliters?|ml|liters?|l|centiliters?|cl|grams?|g|kilograms?|kg|ounces?|oz|pounds?|lbs?|lb|pints?|quarts?|cans?|cloves?|packets?|sachets?|blocks?|jars?|bottles?)';
-const COUNT_UNIT=/^(?:cans?|packets?|sachets?|blocks?|jars?|bottles?)$/i;
-function scaleIng(line,f){
-  const raw=String(line);if(f===1)return esc(raw);
-  let src=raw;const vals=[];
-  const mark=v=>{vals.push(v);return '\u0001'+String.fromCharCode(0xE000+vals.length-1)+'\u0002';};
-  const scaledRange=(q,range)=>{
-    const lo=parseQty(q);if(lo===null)return q+(range||'');
-    let out=fmtQty(lo*f);
-    if(range){const hi=parseQty(range.replace(/^\s*[–—-]\s*/,''));if(hi!==null)out+='–'+fmtQty(hi*f);}
-    return out;
-  };
-  const lead=new RegExp('^'+QT+'(\\s*[–—-]\\s*'+QT+')?','i');
-  const m=src.match(lead);
-  let primaryUnit='';
-  if(m){
-    const after=raw.slice(m[0].length);
-    const um=after.match(new RegExp('^\\s*'+UN+'\\b','i'));primaryUnit=um?.[1]||'';
-    src=mark(scaledRange(m[1],m[2]))+src.slice(m[0].length);
-    const alt=new RegExp('(\\/\\s*)'+QT+'(\\s*[–—-]\\s*'+QT+')?(?=\\s*'+UN+'\\b)','i');
-    const a=src.match(alt);
-    if(a)src=src.slice(0,a.index)+a[1]+mark(scaledRange(a[2],a[3]))+src.slice(a.index+a[0].length);
-    if(!COUNT_UNIT.test(primaryUnit)){
-      const par=new RegExp('(\\(\\s*~?\\s*)'+QT+'(?=\\s*'+UN+'\\b)','i');
-      const p=src.match(par);
-      if(p)src=src.slice(0,p.index)+p[1]+mark(scaledRange(p[2],null))+src.slice(p.index+p[0].length);
-    }
-  }else{
-    const any=new RegExp(QT+'(?=\\s*'+UN+'\\b)','i');
-    const a=src.match(any);
-    if(a&&a.index<60)src=src.slice(0,a.index)+mark(scaledRange(a[1],null))+src.slice(a.index+a[0].length);
-  }
-  return esc(src).replace(/\u0001([\uE000-\uF8FF])\u0002/g,
-    (_a,ch)=>'<span class="qty">'+esc(vals[ch.charCodeAt(0)-0xE000])+'</span>');
+const PACK=String.raw`(?:cans?|bottles?|tins?|jars?|pack(?:age|et)?s?|sachets?|blocks?|cartons?|tubs?|bags?|tubes?|boxes|box)`;
+const MASS=String.raw`(?:millilit(?:er|re)s?|ml|lit(?:er|re)s?|l|centiliters?|cl|grams?|g|kilograms?|kg|(?:fl(?:uid)?\.?\s*)?(?:ounces?|oz)|pounds?|lbs?)`;
+const UNIT='(?:'+MASS+'|tablespoons?|tbsps?|teaspoons?|tsps?|cups?|pints?|pt|quarts?|cloves?|sticks?|tea bags?)';
+const NUMBER='(?:'+QT.slice(1,-1)+')';
+const SIZE=NUMBER+'(?:\\s*(?:[–—-](?:\\s*to)?|to)\\s*'+NUMBER+')?[ -]*'+MASS+'\\b\\.?';
+const SIZES=SIZE+'(?:\\s*[/;]\\s*'+SIZE+'|\\s*\\('+SIZE+'\\))?';
+const BRACKET='\\(\\s*(?:~|about )?'+SIZES+'(?:\\s+each)?\\s*\\)';
+// Consume the size as part of the count, including both units in a package label.
+// A separate alternative or equivalent later on the line is still scalable.
+const container=new RegExp('^(?<size>\\s*(?:[x×]\\s*)?(?:'+BRACKET+'|'+SIZES+')?\\s*)'
+  +'(?<noun>'+PACK+')(?:\\s+or\\s+(?<other>'+PACK+'))?\\b'
+  +'(?<tail>\\s*(?:of\\s+)?(?:'+BRACKET+'|'+SIZES+'))?','i');
+const quantity=new RegExp('(?<![\\p{L}\\d])'+QT+'(?:\\s*(?:[–—-]|to)\\s*'+QT+')?(?=[^\\p{L}\\d]|$|'+UNIT+'\\b|[x×]\\s*\\d|cm\\b|mm\\b|in\\b)','giu');
+const weightOrVolume=new RegExp('^'+MASS+'$','i');
+const measure=new RegExp('^\\s*(?:packed |heaping |scant )?'+UNIT+'\\b','i');
+const sizedItem=new RegExp('^\\s*(?:[x×]\\s*|(?:small|medium|large)\\s+)?(?:'+BRACKET+'|'+SIZES+')(?=\\s|$|,)','i');
+function packageName(noun,n){
+  const singular=noun.replace(/(box)es$/i,'$1').replace(/s$/i,'');
+  return n<=1?singular:singular+(/box$/i.test(singular)?'es':'s');
 }
-function scaleStep(t,f){const safe=esc(t);const re=new RegExp(QT+'(\\s?)'+UN+'\\b','gi');
-  return safe.replace(re,(all,q,sp,u)=>{if(f===1)return '<span class="qty">'+q+sp+u+'</span>';
-    const v=parseQty(q);if(v===null)return all;return '<span class="qty">'+fmtQty(v*f)+sp+u+'</span>';});}
+function fixedMeasure(before,after,unit){
+  // Ratios, vessel capacities, portion weights and incremental additions stay fixed.
+  if(/(?:\bcup\s*=|\bsize to|\bholds at least[^,;]{0,24}|\bper)\s*$/i.test(before))return true;
+  if(/^\s*(?:at a time|apiece|(?:\w+ ){0,2}per\b|(?:pieces?|portions?|fillets?|balls?)\b)/i.test(after))return true;
+  if(/\beach\s+[\w ]{1,36}\swith\s*$/i.test(before))return true;
+  if(/^\s*(?:(?:baking |casserole )?(?:dish|saucepan|pot|dutch oven|skillet|ramekins?|bowl|pan)\b|(?:of oil )?if using [^,.;]{0,18}\bpan\b)/i.test(after))return true;
+  // "1 tsp each salt and pepper" is a total for each ingredient, unlike "6 oz each".
+  if(/^[^();,]{0,28}\b(?:each|per fillet)\b/i.test(after)&&weightOrVolume.test(unit.trim()))return true;
+  return /\bwhole chicken,?\s*(?:spatchcocked\s*)?\(?\s*(?:about )?$/i.test(before);
+}
+function ingredientCount(before,rest){
+  if(/^\s*(?:about |approx\.? |~\s*)?$/i.test(before))return true;
+  // Alternative quantities, e.g. "3 chicken breasts or 6 cutlets".
+  if(/(?:\b(?:plus|or|from|and|about)|[+(:/])\s*$/i.test(before)&&
+    /^\s+(?:small|medium|large|normal|thighs?|racks?|garlic|eggs?|fillets?|lemons?|limes?|oranges?|onions?|sprigs?|bunch|drumsticks?|cutlets?|chicken|salmon|bell|fresh|ripe|bone-in|jalapeño|ice cubes?)\b/i.test(rest))return true;
+  return false;
+}
+function scaleText(text,f,step){
+  const raw=String(text);
+  if(!step&&f===1)return esc(raw);
+  const highlight=s=>'<span class="qty">'+esc(s)+'</span>';
+  let out='',end=0;
+  for(const m of raw.matchAll(quantity)){
+    const [token,lo,hi]=m,at=m.index;
+    if(at<end)continue;
+    const start=at+token.length,before=raw.slice(0,at),rest=raw.slice(start);
+    if(/[a-z]\d+\/$/i.test(before))continue; // Never scale just the denominator in run-on text.
+    const pack=rest.match(container),unit=rest.match(measure)?.[0]||'';
+    const count=!step&&ingredientCount(before,rest);
+    const item=!pack&&!unit&&(count||step&&/^\d/.test(token))&&rest.match(sizedItem);
+    if(!count&&!pack&&!unit&&!item)continue;
+    if(pack&&/^\s*can\s+(?:make|use|do|add)\b/i.test(rest))continue;
+    if(unit&&fixedMeasure(before,rest.slice(unit.length),unit))continue;
+    const low=parseQty(lo)*f,high=hi?parseQty(hi)*f:low;
+    if(!Number.isFinite(low)||!Number.isFinite(high))continue;
+    const shown=f===1?token:fmtQty(low)+(hi?'–'+fmtQty(high):'');
+    out+=esc(raw.slice(end,at));
+    end=start;
+    if(pack){
+      const {size,noun,other,tail}=pack.groups;
+      const label=f===1?pack[0]:size+packageName(noun,high)+(other?' or '+packageName(other,high):'')+(tail||'');
+      out+=highlight(shown)+esc(label);
+      end+=pack[0].length;
+    }else if(item){
+      out+=highlight(shown)+esc(item[0]);
+      end+=item[0].length;
+    }else{
+      out+=step?highlight(shown+unit):highlight(shown)+esc(unit);
+      end+=unit.length;
+    }
+  }
+  return out+esc(raw.slice(end));
+}
+function scaleIng(line,f){return scaleText(line,f,false);}
+function scaleStep(t,f){return scaleText(t,f,true);}
 
 function slotByKey(k){return k==='batch'?PLAN.batch:k==='we'?PLAN.weekend:PLAN.dinners[+k.slice(1)];}
 function sideStore(){return lsGet(K.sides(PLAN.week),{});}
@@ -395,7 +432,7 @@ function itemRow(slot,key){
                 :`<span class="thumb ph" data-open="${esc(slot.recipeId)}">◍</span>`;
   let h=`<div class="item">${thumb}<div class="body">
     <button class="dline" data-open="${esc(slot.recipeId)}">
-      <span class="dish">${esc(slot.name)}</span><span class="leader"></span>
+      <span class="dish">${esc(r?.name||slot.name)}</span><span class="leader"></span>
       <span class="macros">${slot.target?'<span class="tdot"></span>':''}${m.p} / ${m.f} / ${m.c}</span></button>`;
   if(slot.detail)h+=`<div class="detail">${esc(slot.detail)}</div>`;
   h+=`<button class="side-row dishswap" data-swapdish="${key}"><span class="sw-label">Swap dish</span><span class="leader"></span><span class="swap">⇄</span></button>`;
@@ -441,10 +478,12 @@ function libRecipeRow(r){
     <span class="body"><span class="dish">${esc(r.name)}</span>${detail?`<span class="detail">${esc(detail)}</span>`:''}</span>
     <span class="min" aria-hidden="true">›</span></button>`;
 }
+const searchText=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function matchesLibrary(r,f){
-  const q=f.q.trim().toLowerCase();
+  const q=searchText(f.q.trim());
   return (q||secOf(r)===f.sec)&&(!f.u30||r.under30)&&(!f.batch||r.batch)&&(!f.fav||r.favourite)&&
-    (!q||r.name.toLowerCase().includes(q)||r.ingredients.some(x=>x.toLowerCase().includes(q)))&&
+    (!q||searchText(r.name).includes(q)||searchText(r.source?.name).includes(q)||
+     searchText(r.id).replace(/-/g,' ').includes(q)||r.ingredients.some(x=>searchText(x).includes(q)))&&
     (!f.occasion||r.tags.includes(f.occasion))&&(!f.cuisine||r.cuisine===f.cuisine)&&
     (!f.dish||r.archetype===f.dish)&&(!f.protein||r.protein===f.protein)&&
     (!f.detail||r.tags.includes(f.detail));
@@ -461,7 +500,7 @@ function viewLibrary(){
   const list=RECIPES.filter(r=>matchesLibrary(r,filt)).sort((a,b)=>a.name.localeCompare(b.name));
   let h=`<div class="lib-head"><div class="mast"><div class="wk">Library</div><div class="sub">${RECIPES.length} recipes · your kitchen</div></div>
     <button class="dots" data-sheet="menu" aria-label="Menu">···</button></div>
-    <input class="search lib-search" id="q" type="search" aria-label="Search recipes or ingredients" placeholder="Search recipes or ingredients…" value="${esc(filt.q)}" autocomplete="off">`;
+    <input class="search lib-search" id="q" type="search" aria-label="Search recipes, ingredients or sources" placeholder="Search recipes, ingredients or sources…" value="${esc(filt.q)}" autocomplete="off">`;
   if(!browsing){
     const quick=RECIPES.filter(r=>secOf(r)==='main'&&r.under30).length;
     const batch=RECIPES.filter(r=>secOf(r)==='main'&&r.batch).length;
@@ -919,7 +958,8 @@ function amtIndex(r){
   const trail=new RegExp('^(.{2,60}?)\\s+('+QTN+')(?:\\s*(?:to|–|—|-)\\s*('+QTN+'))?\\s*('+MN+')\\b\\.?\\s*(.*)$','i');
   const entries=[];
   for(const raw of r.ingredients){
-    const line=String(raw).replace(/\(([^)]*)\)/g,' ').replace(/\s+/g,' ').trim();
+    // A later package alternative is not the primary inline amount.
+    const line=String(raw).split(/\s+or\s+(?=\d+\s+\(\d)/i)[0].replace(/\(([^)]*)\)/g,' ').replace(/\s+/g,' ').trim();
     let m=line.match(lead),qty,qtyHi,unit,name;
     if(m){
       qty=parseQty(m[1]);qtyHi=m[2]?parseQty(m[2]):null;unit=m[3];
@@ -967,7 +1007,7 @@ function annotateStep(text,r,f){
   const amts=[]; const usedNames=new Set();
   if(idx.phrases.length){
     const taken=[];const ins=[];
-    const qtyNear=new RegExp(QT+'\\s?'+MEASURE+'\\b[^.]{0,14}$','i');
+    const qtyNear=new RegExp(QT+'\\s?'+MEASURE+'\\b\\.?[^.]{0,14}$','i');
     for(const [phrase,ei] of idx.phrases){
       const e=idx.entries[ei];
       const rx=new RegExp('\\b'+RXESC(phrase).replace(/ /g,'\\s+')+'\\b','i');
@@ -975,7 +1015,7 @@ function annotateStep(text,r,f){
       const a=m.index,b=a+m[0].length;
       if(taken.some(([x,y])=>a<y&&b>x)) continue;               /* inside a longer match */
       const before=src.slice(Math.max(0,a-30),a);
-      if(qtyNear.test(before)) continue;                        /* step already states it */
+      if(qtyNear.test(before)||/\b(?:cans?|blocks?|jars?|bottles?)\s+(?:\w+\s+)?$/i.test(before)) continue;                        /* step already states it */
       if(/\b(pinch|sprinkl\w*|dash|drizzle|grating|grind\w*|dusting|handful|splash|few|little|some|remaining|rest of|extra|more)\b[^.]{0,18}$/i.test(before)) continue;
       /* guard: "bell pepper", "garlic cloves", "fennel bulb" — a different ingredient */
       const prev=(before.match(/([A-Za-z'\u2019-]+)\s+$/)||[])[1];
